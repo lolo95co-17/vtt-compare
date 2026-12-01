@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTT Compare — Chat Mistral + 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>🚵 VTT Compare</h1>
+    <p>Comparaison de VTT réels — assistant Mistral (<code>mistral-small-latest</code>) &amp; modélisation 3D</p>
+  </header>
+
+  <main>
+    <section id="chat-panel">
+      <h2>💬 Assistant expert VTT</h2>
+      <div id="chat-messages"></div>
+      <form id="chat-form">
+        <input id="chat-input" type="text" placeholder="Ex : Compare la Hightower et la Meta AM 29 pour l'enduro…" autocomplete="off" />
+        <button type="submit" id="chat-send">Envoyer</button>
+      </form>
+    </section>
+
+    <section id="compare-panel">
+      <h2>⚖️ Comparateur</h2>
+      <p class="hint">Sélectionnez 2 à 4 VTT à comparer :</p>
+      <div id="bike-picker"></div>
+      <div id="compare-table"></div>
+
+      <h2>🧊 Modélisation 3D</h2>
+      <div class="hint">
+        Maillage paramétrique généré à partir de la géométrie réelle (angles, reach, empattement) et des débattements.
+      </div>
+      <div class="viewer-controls">
+        <label>Vélo affiché :
+          <select id="viewer-select"></select>
+        </label>
+        <label>
+          <input type="checkbox" id="compress-toggle" />
+          Animer les débattements
+        </label>
+      </div>
+      <div id="viewer3d"></div>
+      <div id="viewer-specs" class="hint"></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
